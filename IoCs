@@ -1,0 +1,53 @@
+FILE-BASED IoCs:
+-----------------
+1. File Extension Change
+   - Original : .txt
+   - After    : .txt.locked
+   - Location : C:\Users\me288\Desktop\MalwareLab\TestFiles\
+
+2. New Files Created
+   - secret.key     → Encryption key file
+   - activity_log.txt → Log file with timestamps
+   - Location: C:\Users\me288\Desktop\MalwareLab\
+
+3. File Hash Change
+   - Before encryption: file has normal readable hash
+   - After encryption : hash completely different
+   - Tool to check   : certutil -hashfile file1.txt MD5
+
+PROCESS-BASED IoCs:
+--------------------
+4. Suspicious Process
+   - Process Name : python.exe
+   - Action       : Rapid read/write on multiple files
+   - Time         : All files encrypted within seconds
+   - Tool         : Process Monitor / Task Manager
+
+5. File Access Pattern
+   - python.exe opened ALL files in TestFiles folder
+   - Deleted original files after encryption
+   - Created new .locked files immediately after
+
+BEHAVIORAL IoCs:
+-----------------
+6. Mass File Modification
+   - Multiple files changed extension at same time
+   - All files became unreadable simultaneously
+   - File timestamps all changed at same moment
+
+7. Encryption Key Artifact
+   - secret.key file appeared in program folder
+   - Key file created at exact time of encryption
+   - Presence of key = encryption event occurred
+
+LOG-BASED IoCs:
+----------------
+8. Activity Log Entries
+   - Location : Logs\activity_log.txt
+   - Contains : Timestamps of every encrypted file
+   - Format   : [YYYY-MM-DD HH:MM:SS] Action performed
+
+=====================================================
+SUMMARY FOR SOC ANALYST:
+If you see .locked extensions + secret.key file +
+activity_log.txt = Ransomware simulation was executed
