@@ -1,5 +1,4 @@
 # Ransomware-Simulation
-=====================================================
 README - Ransomware Simulation Lab
 Student: Mohamed Emad Salama
 Date   : August 2026
