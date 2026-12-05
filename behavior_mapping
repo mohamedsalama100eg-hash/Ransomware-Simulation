@@ -1,0 +1,43 @@
+BEHAVIOR 1: File Encryption
+----------------------------
+What Happens  : Program reads .txt files in TestFiles folder
+                and encrypts them using Fernet (AES-128)
+                File extension changes from .txt to .locked
+Indicator     : File extension changed to .locked
+                File size changed after encryption
+                File content is unreadable (binary data)
+Investigation : Compare file hashes before and after
+                Check file extensions in folder
+                Open file to verify unreadable content
+
+BEHAVIOR 2: Encryption Key Generation
+--------------------------------------
+What Happens  : Program generates a secret.key file
+                in the MalwareLab root folder
+                Key is used to encrypt and decrypt files
+Indicator     : New file called secret.key appeared
+                File created at same time as encryption
+Investigation : Check file creation timestamp
+                Locate and examine secret.key file
+                Key file presence = encryption happened
+
+BEHAVIOR 3: Activity Logging
+------------------------------
+What Happens  : Program writes every action to
+                Logs/activity_log.txt with timestamps
+Indicator     : New log file created in Logs folder
+                Log contains encryption timestamps
+Investigation : Read activity_log.txt
+                Check timestamps of each action
+                Match log entries with file changes
+
+BEHAVIOR 4: Process Execution
+------------------------------
+What Happens  : python.exe process runs encryptor.py
+                Process accesses TestFiles folder
+                Process reads and writes multiple files
+Indicator     : python.exe accessing multiple files fast
+                Multiple file write operations in seconds
+Investigation : Use Process Monitor to track python.exe
+                Check which files were accessed/modified
+                Check process start time vs file timestamps
