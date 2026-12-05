@@ -1,0 +1,38 @@
+I declare that this project was developed strictly
+for educational purposes as part of CyberGuardX
+SOC Diploma - Course 3 - Network Security.
+
+I confirm the following safety rules were followed:
+
+1. ISOLATED ENVIRONMENT
+   - Project runs inside VMware Workstation VM only
+   - VM network set to NAT (isolated)
+   - No connection to production or real networks
+
+2. NO REAL TARGETS
+   - Code targets dummy files in TestFiles only
+   - No real personal or system files were touched
+   - No real credentials or data were collected
+
+3. NO MALICIOUS FEATURES
+   - No automatic propagation or spreading
+   - No persistence mechanism installed
+   - No credential theft or keylogging
+   - No evasion of security tools intentionally
+   - No connection to Command & Control server
+
+4. FULL RECOVERY AVAILABLE
+   - Decryption function restores all files
+   - Kill switch stops program immediately
+   - Snapshot taken before any testing
+
+5. NO PUBLIC SHARING
+   - Source code not shared publicly
+   - Project submitted to instructor only
+   - Will be deleted after grading
+
+I take full responsibility for following these
+safety rules throughout the project development.
+
+Author Signature: Mohamed Emad Salama
+Date : Augest 2026
