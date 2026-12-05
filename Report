@@ -1,0 +1,181 @@
+TECHNICAL REPORT
+Ransomware-Like Simulation project
+Author: Mohamed Emad Salama
+Date : August 2026
+-------------------
+
+1. MALWARE OVERVIEW
+--------------------
+Type          : Ransomware-Like Simulation
+Language      : Python 3.14
+Purpose       : Educational - understand how ransomware
+                works and how SOC analysts detect it
+Real Example  : WannaCry, REvil, LockBit ransomware
+How it works  : Encrypts target files using symmetric
+                encryption (Fernet/AES-128) and changes
+                file extension to .locked
+
+2. THREAT OBJECTIVE
+--------------------
+Real ransomware objective:
+- Encrypt victim files to make them inaccessible
+- Demand ransom payment for decryption key
+- Target businesses, hospitals, government systems
+
+Our simulation objective:
+- Demonstrate encryption behavior safely
+- Show artifacts created during attack
+- Practice detection and analysis skills
+- No real damage, no real victims
+
+3. LAB ARCHITECTURE
+--------------------
+Host Machine  : Physical Windows PC
+VM Software   : VMware Workstation
+Guest OS      : Windows 10 Pro (MalwareLab-VM)
+Network       : NAT (isolated from real network)
+Target Folder : C:\Users\me288\Desktop\MalwareLab\TestFiles\
+Test Files    : file1.txt, file2.txt, file3.txt (dummy files)
+
+Safety Controls:
+- VM isolated from production network
+- Code targets TestFiles folder ONLY
+- Kill switch (KILLSWITCH.txt) stops program immediately
+- Decryption function restores all files
+- Windows Defender exclusion on lab folder only
+
+4. DEVELOPMENT METHODOLOGY
+---------------------------
+Language Chosen: Python
+Reason        : Easy to read and understand,
+                rich cryptography libraries,
+                fast development for educational use
+
+Libraries Used:
+- cryptography (Fernet) : File encryption/decryption
+- os                    : File and folder operations
+- datetime              : Timestamps for logging
+
+Project Structure:
+MalwareLab/
+├── encryptor.py         (main program)
+├── secret.key           (encryption key - generated)
+├── behavior_mapping.txt (behavior analysis)
+├── iocs.txt             (indicators of compromise)
+├── detection_ideas.txt  (detection engineering)
+├── TestFiles/           (target dummy files)
+│   ├── file1.txt        (or file1.txt.locked)
+│   ├── file2.txt        (or file2.txt.locked)
+│   └── file3.txt        (or file3.txt.locked)
+└── Logs/
+    └── activity_log.txt (execution log)
+
+5. CODE ARCHITECTURE
+---------------------
+Function 1: check_kill_switch()
+- Checks if KILLSWITCH.txt exists
+- If found, stops program immediately
+- Safety control to prevent accidental damage
+
+Function 2: load_or_create_key()
+- Generates new Fernet encryption key
+- Saves key to secret.key file
+- Loads existing key if already created
+
+Function 3: log_action()
+- Records every action with timestamp
+- Writes to Logs/activity_log.txt
+- Helps analyst trace program behavior
+
+Function 4: encrypt_files()
+- Scans TestFiles folder for .txt files
+- Reads each file content
+- Encrypts using Fernet (AES-128)
+- Saves as .locked file
+- Deletes original file
+
+Function 5: decrypt_files()
+- Scans TestFiles folder for .locked files
+- Decrypts using same Fernet key
+- Restores original file
+- Deletes .locked file
+
+Function 6: main()
+- Shows menu to user
+- Calls encrypt or decrypt based on choice
+- Entry point of the program
+
+6. BEHAVIOR ANALYSIS
+---------------------
+Before Encryption:
+- TestFiles contains: file1.txt, file2.txt, file3.txt
+- Files are readable plain text
+- File hashes are normal
+
+After Encryption:
+- TestFiles contains: file1.txt.locked,
+                      file2.txt.locked,
+                      file3.txt.locked
+- Files are unreadable binary data
+- File hashes completely changed
+- secret.key file created in MalwareLab folder
+- activity_log.txt updated with timestamps
+
+After Decryption:
+- All files restored to original names
+- Files are readable again
+- Hashes match original values
+- Log updated with decryption timestamps
+
+7. INDICATORS OF COMPROMISE (IoCs)
+------------------------------------
+1. File extension changed to .locked
+2. Files became unreadable binary data
+3. secret.key file created suddenly
+4. activity_log.txt created with timestamps
+5. python.exe rapid file read/write activity
+6. Multiple files modified at same timestamp
+7. Original files deleted after encryption
+
+8. DETECTION IDEAS
+-------------------
+1. Mass File Extension Change Alert
+   - Trigger: Multiple .locked extensions in seconds
+   - SOC sees: SIEM alert for mass file modification
+   - False positive: Compression software like WinRAR
+
+2. Suspicious Key File Creation
+   - Trigger: *.key file created with file modifications
+   - SOC sees: File monitoring alert for secret.key
+   - False positive: Legitimate encryption software
+
+3. Rapid File I/O by python.exe
+   - Trigger: python.exe mass read/write/delete
+   - SOC sees: Process Monitor unusual file activity
+   - False positive: Legitimate Python data scripts
+
+4. Log File Artifact Detection
+   - Trigger: New log file matching file change times
+   - SOC sees: activity_log.txt in Logs folder
+   - False positive: Legitimate backup software logs
+
+9. LIMITATIONS
+---------------
+- Simulation only works on dummy files
+- No network propagation (by design)
+- No persistence mechanism (by design)
+- No real C2 communication (by design)
+- Key stored locally (real ransomware uses remote key)
+
+10. LESSONS LEARNED
+--------------------
+- Ransomware behavior is detectable if monitored
+- File extension changes are strong IoCs
+- Process monitoring catches suspicious file activity
+- Encryption key artifacts help investigators
+- Isolated lab environment is essential for safe testing
+- Windows Defender detected our simulation immediately
+  which proves endpoint protection is effective
+
+=====================================================
+END OF REPORT
