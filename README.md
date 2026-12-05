@@ -1,8 +1,7 @@
 # Ransomware-Simulation
-README - Ransomware Simulation Lab
-Student: Mohamed Emad Salama
+README - Ransomware Simulation Lab-
+Author: Mohamed Emad Salama-
 Date   : August 2026
-
 
 WHAT IS THIS PROJECT?
 ----------------------
