@@ -2,7 +2,7 @@
 README - Ransomware Simulation Lab
 Student: Mohamed Emad Salama
 Date   : August 2026
-=====================================================
+
 
 WHAT IS THIS PROJECT?
 ----------------------
@@ -15,7 +15,7 @@ THIS IS NOT REAL MALWARE.
 It only works on dummy files in TestFiles folder.
 It cannot spread, steal data, or cause real damage.
 
-=====================================================
+
 PROJECT FILES:
 --------------
 encryptor.py         --> Main simulation program
@@ -30,7 +30,6 @@ safety_statement.txt --> Safety declaration
 TestFiles/           --> Dummy target files ONLY
 Logs/                --> Program activity logs
 
-=====================================================
 HOW TO RUN (Inside isolated VM only):
 --------------------------------------
 Step 1: Open Command Prompt
@@ -43,7 +42,7 @@ KILL SWITCH:
 Create a file called KILLSWITCH.txt in MalwareLab
 folder to stop the program immediately at any time.
 
-=====================================================
+
 SAFETY RULES FOLLOWED:
 -----------------------
 - Runs inside isolated VMware VM only
@@ -54,4 +53,4 @@ SAFETY RULES FOLLOWED:
 - No connection to internet or real network
 - Full decryption/restoration available
 - Kill switch implemented
-=====================================================
+
