@@ -1,0 +1,59 @@
+DETECTION IDEA 1: Mass File Extension Change
+---------------------------------------------
+Trigger       : Multiple files change extension
+                to unknown extension (.locked)
+                within short time (less than 5 seconds)
+
+SOC Analyst   : Alert fires in SIEM showing
+                mass file modification event
+                Analyst sees python.exe modifying
+                multiple files rapidly
+
+False Positive: Compression software like WinRAR
+                or 7-Zip changing file extensions
+                when archiving multiple files
+
+DETECTION IDEA 2: Suspicious Key File Creation
+-----------------------------------------------
+Trigger       : New file called *.key created
+                in same folder as executable
+                at same time as file modifications
+
+SOC Analyst   : File monitoring alert shows
+                secret.key created by python.exe
+                Analyst correlates key creation
+                with mass file modifications
+
+False Positive: Legitimate encryption software
+                like VeraCrypt or BitLocker
+                creating key files during setup
+
+DETECTION IDEA 3: Rapid File Read/Write by python.exe
+-------------------------------------------------------
+Trigger       : python.exe reads then immediately
+                deletes original files and creates
+                new encrypted versions in seconds
+
+SOC Analyst   : Process Monitor shows python.exe
+                with unusual file I/O activity
+                Many ReadFile + WriteFile + DeleteFile
+                operations in very short time
+
+False Positive: Legitimate Python scripts that
+                process or convert multiple files
+                like data processing scripts
+
+=====================================================
+BONUS DETECTION IDEA 4: Log File Artifact
+-------------------------------------------
+Trigger       : New txt file created in subfolder
+                containing timestamps and file names
+                matching recently modified files
+
+SOC Analyst   : Finds activity_log.txt in Logs folder
+                Log entries match exact time of
+                mass file modification event
+
+False Positive: Legitimate software that creates
+                audit logs during file operations
+                like backup or sync software
