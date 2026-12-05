@@ -1,0 +1,117 @@
+import os
+import datetime
+from cryptography.fernet import Fernet # type: ignore
+
+KILL_SWITCH_FILE = "KILLSWITCH.txt"
+
+def check_kill_switch():
+    if os.path.exists(KILL_SWITCH_FILE):
+        print("[SAFETY] Kill switch detected! Stopping immediately.")
+        exit()
+
+TARGET_FOLDER = "TestFiles"
+LOG_FOLDER    = "Logs"
+KEY_FILE      = "secret.key"
+
+def load_or_create_key():
+    if os.path.exists(KEY_FILE):
+        with open(KEY_FILE, "rb") as f:
+            key = f.read()
+        log_action("Key loaded from existing file.")
+    else:
+        key = Fernet.generate_key()
+        with open(KEY_FILE, "wb") as f:
+            f.write(key)
+        log_action("New encryption key generated and saved.")
+    return key
+
+def log_action(message):
+    os.makedirs(LOG_FOLDER, exist_ok=True)
+    log_file = os.path.join(LOG_FOLDER, "activity_log.txt")
+    timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    with open(log_file, "a") as f:
+        f.write(f"[{timestamp}] {message}\n")
+    print(f"[LOG] {message}")
+
+def encrypt_files(fernet):
+    check_kill_switch()
+    log_action("=== ENCRYPTION STARTED ===")
+
+    for filename in os.listdir(TARGET_FOLDER):
+        filepath = os.path.join(TARGET_FOLDER, filename)
+
+        if filename.endswith(".locked"):
+            continue
+
+        with open(filepath, "rb") as f:
+            original_data = f.read()
+
+        encrypted_data = fernet.encrypt(original_data)
+
+        new_filepath = filepath + ".locked"
+        with open(new_filepath, "wb") as f:
+            f.write(encrypted_data)
+
+        os.remove(filepath)
+
+        log_action(f"Encrypted: {filename} --> {filename}.locked")
+
+    log_action("=== ENCRYPTION COMPLETE ===")
+    print("\n[!] All files encrypted. Extension changed to .locked")
+
+def decrypt_files(fernet):
+    check_kill_switch()
+    log_action("=== DECRYPTION STARTED ===")
+
+    for filename in os.listdir(TARGET_FOLDER):
+        filepath = os.path.join(TARGET_FOLDER, filename)
+
+        if not filename.endswith(".locked"):
+            continue
+
+        with open(filepath, "rb") as f:
+            encrypted_data = f.read()
+
+        original_data = fernet.decrypt(encrypted_data)
+
+        original_filepath = filepath.replace(".locked", "")
+        with open(original_filepath, "wb") as f:
+            f.write(original_data)
+
+        os.remove(filepath)
+
+        log_action(f"Decrypted: {filename} --> {filename.replace('.locked', '')}")
+
+    log_action("=== DECRYPTION COMPLETE ===")
+    print("\n[✓] All files restored to original state.")
+
+def main():
+    check_kill_switch()
+
+    print("=" * 50)
+    print("  CyberGuardX - Ransomware Simulation (Educational)")
+    print("  WARNING: For isolated lab use only!")
+    print("=" * 50)
+
+    key    = load_or_create_key()
+    fernet = Fernet(key)
+
+    print("\nChoose an option:")
+    print("  1 - Encrypt files (simulate ransomware attack)")
+    print("  2 - Decrypt files (simulate key recovery)")
+    print("  3 - Exit")
+
+    choice = input("\nEnter choice (1/2/3): ").strip()
+
+    if choice == "1":
+        encrypt_files(fernet)
+    elif choice == "2":
+        decrypt_files(fernet)
+    elif choice == "3":
+        print("Exiting.")
+        log_action("User exited the program.")
+    else:
+        print("Invalid choice.")
+
+if __name__ == "__main__":
+    main()
